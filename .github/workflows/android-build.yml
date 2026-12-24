@@ -1,3 +1,4 @@
+
 name: RailFast BD Android Build
 
 on:
@@ -30,8 +31,20 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Generate Android project files
+        run: flutter create --platforms=android --org com.railfastbd --project-name railfast_bd .
+
+      - name: Verify Android project
+        run: |
+          test -f android/settings.gradle || test -f android/settings.gradle.kts
+          test -f android/app/build.gradle || test -f android/app/build.gradle.kts
+          grep 'flutterEmbedding' android/app/src/main/AndroidManifest.xml
+
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Analyze Flutter code
+        run: flutter analyze --no-fatal-infos
 
       - name: Build release APK
         run: flutter build apk --release
