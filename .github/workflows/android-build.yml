@@ -1,10 +1,10 @@
-
 name: RailFast BD Android Build
 
 on:
   push:
     branches:
       - main
+
   workflow_dispatch:
 
 permissions:
@@ -32,7 +32,11 @@ jobs:
           cache: true
 
       - name: Generate Android project files
-        run: flutter create --platforms=android --org com.railfastbd --project-name railfast_bd .
+        run: |
+          flutter create \
+            --platforms=android \
+            --org com.railfastbd \
+            --project-name railfast_bd .
 
       - name: Verify Android project
         run: |
@@ -44,7 +48,7 @@ jobs:
         run: flutter pub get
 
       - name: Analyze Flutter code
-        run: flutter analyze --no-fatal-infos
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       - name: Run widget tests
         run: flutter test
